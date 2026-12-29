@@ -1,0 +1,13 @@
+﻿纸间阅读器 1.2
+
+源代码位于 src 文件夹。用 Windows x64、.NET Framework 4.8、Microsoft Edge WebView2 运行时即可本地构建和运行。第三方依赖已包含，无需网络或 npm。
+在此目录的 PowerShell 中执行 & .\src\build.ps1，输出为 src\纸间阅读器.exe。程序首次启动会将内置资源解包到本机用户目录。把程序放在名为「纸间阅读器」的文件夹中时，自动书架列出上一级的书籍。
+
+Program.cs 负责窗口、离线 WebView2、书架、全屏和 XInput 输入。
+web\app.js 负责分页、翻页动画、主题、阅读进度和目录交互。全屏鼠标隐藏延迟由 cursorIdleMs 控制，默认 2000 毫秒。
+web\i18n.js 管理简体中文、英语界面文案和语言偏好。默认语言是 zh-CN，选择后会写入本机的 uiLanguage。
+web\books.js 负责解析 EPUB、TXT、DOCX 等格式，读取 PDF 目录及文字。
+web\index.html、web\style.css、web\art.js 提供界面、样式与插画。
+payload 保存 WebView2 SDK 1.0.4402.50、PDF.js 5.6.205、fflate 0.8.2 和许可文件。构建时把 payload 与 web 目录中的界面源文件一同打包到内置资源。
+
+如需运行集成测试，在此目录下执行 & .\verify.ps1。使用专用测试配置，结果写入 report.json。测试构建只在内置资源中追加 verify.js，不修改源文件。tests 文件夹中的合成样本只供测试使用。手柄测试注入模拟状态，不能代替设备联调。

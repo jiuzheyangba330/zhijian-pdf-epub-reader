@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: https://open.paper.local; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-src 'none'">
+<title>纸间阅读器</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="row"><button id="home" data-hint="home" title="返回书架" data-icon="book"><span data-label="brand"></span></button><i></i>
+<button id="open" data-hint="openHint" data-icon="folder" title="打开本地文件  Ctrl+O"><span data-label="open"></span></button>
+<button id="toc" data-hint="tocHint" class="read" data-icon="list" title="章节目录  T"><span data-label="toc"></span></button></div>
+<div id="title"></div>
+<div class="row"><button id="mode" data-hint="mode" hidden title="PDF 版式切换">文字重排</button>
+<button id="language" data-icon="globe" data-hint="langHint" title="界面语言 / Language" aria-haspopup="dialog" aria-controls="languages"></button>
+<button id="pad" data-hint="pad" data-icon="pad" title="手柄与快捷键"></button>
+<button id="settings" data-hint="settings" title="阅读设置">Aa</button>
+<button id="full" data-hint="full" data-icon="full" title="全屏  F11"></button></div>
+</header>
+<main>
+<button class="read side" id="back" data-hint="previous" data-icon="prev" title="上一组"></button>
+<div id="spread">
+<div id="welcome">
+<section class="cover">
+<div class="imprint"><div class="logo">纸间<span>阅</span></div><div class="subtitle">P A P E R &nbsp; · &nbsp; R E A D E R</div></div>
+<svg id="land" viewBox="0 0 650 420" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+<section class="library">
+<div class="row"><h1 data-label="library"></h1><button id="reload" data-hint="refresh" title="刷新书架" data-icon="refresh"></button></div>
+<div id="folder"></div><div id="books"></div>
+<button id="choose" class="primary" data-icon="folder">打开其他书籍</button>
+<div class="note" data-label="drop"></div>
+</section></div>
+<div class="page read" id="left"><div class="area"></div><div class="folio"></div></div>
+<div class="page read" id="right"><div class="area"></div><div class="folio"></div></div>
+<div id="seam"></div>
+</div>
+<button class="read side" id="next" data-hint="next" data-icon="next" title="下一组"></button>
+</main>
+<footer class="read">
+<button id="chapter" title="章节目录"></button><input type="range" id="range" data-aria="readingProgress" min="1" max="2" value="1" aria-label="阅读进度">
+<button id="pages" data-hint="jumpHint" title="跳转到页码"></button>
+</footer>
+<div id="tips"><span data-label="turnTip"></span><span>·</span><span data-label="fullTip"></span></div>
+<div id="mask" hidden></div>
+<aside id="panel" role="dialog" aria-labelledby="heading" hidden><div class="row"><h2 id="heading"></h2><button data-icon="close" title="关闭" id="close" data-hint="close"></button></div>
+<div id="languages" hidden role="group" aria-labelledby="heading">
+<button data-lang="zh-CN" lang="zh-CN">简体中文</button>
+<button data-lang="en" lang="en">English</button>
+</div>
+<div id="chapters" hidden><input id="filter" data-aria="search" placeholder="查找章节" autocomplete="off"><div id="source"></div><div id="items"></div></div>
+<div id="prefs" hidden>
+<label id="fontLabel">字号</label>
+<div class="control"><button id="minus">A−</button><strong id="size"></strong><button id="plus">A+</button></div>
+<div id="typography">
+<label data-label="font"></label><div class="control" id="family"><button data-label="serif"></button><button data-label="sans"></button><button data-label="kai"></button></div>
+<label data-label="spacing"></label><div class="control" id="lines"><button data-label="tight"></button><button data-label="normal"></button><button data-label="wide"></button></div></div>
+<label data-label="paper"></label><div id="themes"></div>
+<label class="row"><span data-label="animate"></span><input type="checkbox" id="animate"></label>
+<button id="reset" data-label="reset"></button>
+</div>
+<div id="controller" hidden>
+<div id="status"></div>
+<h3>Virtual Desktop</h3>
+<p data-label="point"></p>
+<p><span data-label="setup"></span> <b>Emulate gamepad on PC</b> <span data-label="and"></span> <b>Use touch controllers as gamepad</b><span data-label="xbox"></span></p>
+<div class="key"><b data-label="previous"></b><span data-label="leftPad"></span></div><div class="key"><b data-label="next"></b><span data-label="rightPad"></span></div>
+<p data-label="stick"></p>
+<h3 data-label="keyboard"></h3>
+<div class="key"><span data-label="previous"></span><span data-label="keyBack"></span></div><div class="key"><span data-label="next"></span><span data-label="keyNext"></span></div>
+<div class="key"><span data-label="zoomKeys"></span><span>−　/　+</span></div><div class="key"><span data-label="otherKeys"></span><span>T　/　F11</span></div>
+</div>
+<form id="jump" hidden><input id="number" data-aria="jumpHint" type="number" min="1" required><button class="primary" data-label="jump"></button></form>
+</aside>
+<input hidden type="file" id="file" accept=".pdf,.epub,.edub,.txt,.md,.markdown,.html,.htm,.docx,.fb2">
+<div id="measurer"></div><div id="toast" hidden></div><div id="busy" hidden></div>
+<script src="art.js"></script><script type="module" src="app.js"></script>
+</body></html>
+
+

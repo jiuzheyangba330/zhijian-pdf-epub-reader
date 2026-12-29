@@ -1,0 +1,27 @@
+# Local builds, WebView profiles and test output
+*.exe
+*.pdb
+*.log
+*.zip
+/test-profile/
+/report.json
+**/*.WebView2/
+.vs/
+.vscode/
+.idea/
+.env
+.env.*
+Thumbs.db
+Desktop.ini
+
+# Books belong outside this repository. Keep only the test fixtures.
+*.pdf
+*.epub
+*.edub
+*.fb2
+*.docx
+*.mobi
+*.azw3
+!/tests/*.pdf
+!/tests/*.epub
+!/tests/*.docx
